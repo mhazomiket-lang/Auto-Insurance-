@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveGuard – Auto Insurance for US Drivers</title>
+<meta name="description" content="Compare auto insurance rates from top US carriers in minutes. Save an average of $847/year with DriveGuard.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #142240;
+    --electric: #2563EB;
+    --electric-light: #3B82F6;
+    --gold: #F59E0B;
+    --gold-light: #FCD34D;
+    --slate: #64748B;
+    --slate-light: #94A3B8;
+    --off-white: #F8FAFC;
+    --white: #FFFFFF;
+    --surface: #F1F5F9;
+    --border: #E2E8F0;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --green: #10B981;
+  }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text-main); background: var(--white); overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 5vw;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo img { height: 36px; width: auto; }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .logo-text span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    color: var(--slate-light);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--electric);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--electric-light); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 580px;
+    padding: 72px 5vw 80px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -60px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,158,11,0.15);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+  }
+  .hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .hero-badge span { font-size: 13px; color: var(--gold-light); font-weight: 500; }
+  .hero h1 {
+    font-size: clamp(36px, 4.5vw, 54px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p {
+    font-size: 17px;
+    color: var(--slate-light);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 480px;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--electric);
+    color: var(--white);
+    border: none;
+    padding: 15px 28px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--electric-light); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+  /* HERO STATS */
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 44px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+  .hero-stat-val { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: var(--white); }
+  .hero-stat-label { font-size: 13px; color: var(--slate-light); margin-top: 2px; }
+  .stat-divider { width: 1px; background: rgba(255,255,255,0.1); align-self: stretch; }
+
+  /* QUOTE CARD */
+  .quote-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.25);
+  }
+  .quote-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+  .quote-card > p { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    background: var(--off-white);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: auto;
+  }
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--electric);
+    background: var(--white);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .btn-quote {
+    width: 100%;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .btn-quote:hover { background: var(--navy-mid); }
+  .quote-note { text-align: center; font-size: 12px; color: var(--slate); margin-top: 12px; }
+
+  /* PARTNERS STRIP */
+  .partners {
+    background: var(--surface);
+    padding: 22px 5vw;
+    border-bottom: 1px solid var(--border);
+  }
+  .partners-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .partners-label {
+    font-size: 12px;
+    color: var(--slate);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+  }
+  .partner-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--slate);
+    opacity: 0.7;
+    letter-spacing: -0.3px;
+  }
+
+  /* SECTIONS */
+  .section { padding: 88px 5vw; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--electric);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 52px;
+  }
+
+  /* COVERAGE GRID */
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .coverage-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px;
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .coverage-card:hover {
+    border-color: var(--electric);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(37,99,235,0.1);
+  }
+  .coverage-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    font-size: 20px;
+  }
+  .coverage-icon.blue { background: rgba(37,99,235,0.1); }
+  .coverage-icon.gold { background: rgba(245,158,11,0.12); }
+  .coverage-icon.green { background: rgba(16,185,129,0.1); }
+  .coverage-icon.navy { background: rgba(10,22,40,0.08); }
+  .coverage-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .coverage-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+
+  /* WHY SECTION */
+  .why-section { background: var(--navy); padding: 88px 5vw; }
+  .why-section .section-label { color: var(--gold-light); }
+  .why-section .section-title { color: var(--white); }
+  .why-section .section-sub { color: var(--slate-light); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .why-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .why-card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--gold);
+    opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .why-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .why-card p { font-size: 14px; color: var(--slate-light); line-height: 1.65; font-weight: 300; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .testimonial {
+    background: var(--off-white);
+    border-radius: 14px;
+    padding: 28px;
+    border: 1.5px solid var(--border);
+  }
+  .stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    font-weight: 300;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .avatar.a { background: var(--electric); }
+  .avatar.b { background: var(--green); }
+  .avatar.c { background: var(--gold); color: var(--navy); }
+  .author-name { font-weight: 500; font-size: 14px; }
+  .author-loc { font-size: 12px; color: var(--slate); margin-top: 1px; }
+
+  /* CTA SECTION */
+  .cta-section { background: var(--electric); padding: 80px 5vw; text-align: center; }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .cta-section > p { font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 40px; font-weight: 300; }
+  .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: var(--white);
+    color: var(--electric);
+    border: none;
+    padding: 15px 32px;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .btn-outline-white {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.5);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  /* FOOTER */
+  footer { background: var(--navy); padding: 52px 5vw 32px; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 28px;
+  }
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--slate-light);
+    line-height: 1.7;
+    margin-top: 12px;
+    max-width: 260px;
+    font-weight: 300;
+  }
+  .footer-col h5 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: var(--slate-light);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-bottom p { font-size: 13px; color: var(--slate); }
+  .footer-legal {
+    font-size: 12px;
+    color: rgba(100,116,139,0.6);
+    margin-top: 20px;
+    line-height: 1.6;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .quote-card { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .stat-divider { display: none; }
+  }
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="logo">
+    <img src="logo.svg" alt="DriveGuard logo">
+    <span class="logo-text">Drive<span>Guard</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#coverage">Coverage</a>
+    <a href="#why">Why Us</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#quote">Get a Quote</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="quote">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Rated #1 for customer satisfaction in 2025</span>
+    </div>
+    <h1>Auto insurance that <em>actually</em> works for you</h1>
+    <p>Compare rates from top carriers in minutes. Save an average of $847/year. No junk fees, no surprises — just real coverage for real drivers across all 50 states.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.querySelector('.quote-card').scrollIntoView({behavior:'smooth'})">Get my free quote &rarr;</button>
+      <button class="btn-secondary" onclick="document.getElementById('coverage').scrollIntoView({behavior:'smooth'})">Compare plans</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">2.1M+</div>
+        <div class="hero-stat-label">Drivers insured</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div>
+        <div class="hero-stat-val">$847</div>
+        <div class="hero-stat-label">Avg. annual savings</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div>
+        <div class="hero-stat-val">98%</div>
+        <div class="hero-stat-label">Claims satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE FORM -->
+  <div class="quote-card">
+    <h3>Get your free quote</h3>
+    <p>Takes less than 2 minutes. No credit card needed.</p>
+    <div class="form-group">
+      <label for="zip">ZIP Code</label>
+      <input type="text" id="zip" placeholder="e.g. 90210" maxlength="5" inputmode="numeric">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="year">Vehicle Year</label>
+        <select id="year">
+          <option>2025</option>
+          <option>2024</option>
+          <option>2023</option>
+          <option>2022</option>
+          <option>2021</option>
+          <option>2020</option>
+          <option>2019 or older</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="drivers">Drivers</label>
+        <select id="drivers">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4+</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="coverage-type">Coverage Type</label>
+      <select id="coverage-type">
+        <option>Full Coverage</option>
+        <option>Liability Only</option>
+        <option>Comprehensive</option>
+        <option>Not sure — help me decide</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="insurer">Current Insurer</label>
+      <select id="insurer">
+        <option>State Farm</option>
+        <option>GEICO</option>
+        <option>Progressive</option>
+        <option>Allstate</option>
+        <option>USAA</option>
+        <option>Farmers</option>
+        <option>None / Lapsed</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <button class="btn-quote" onclick="alert('Quote comparison coming soon! This would connect to your backend.')">Compare my rates &rarr;</button>
+    <p class="quote-note">🔒 Your info is never sold to third parties</p>
+  </div>
+</section>
+
+<!-- CARRIER LOGOS -->
+<div class="partners">
+  <div class="partners-inner">
+    <span class="partners-label">We compare rates from</span>
+    <span class="partner-logo">State Farm</span>
+    <span class="partner-logo">GEICO</span>
+    <span class="partner-logo">Progressive</span>
+    <span class="partner-logo">Allstate</span>
+    <span class="partner-logo">USAA</span>
+    <span class="partner-logo">Farmers</span>
+  </div>
+</div>
+
+<!-- COVERAGE -->
+<section class="section" id="coverage" style="background: var(--white);">
+  <div class="section-inner">
+    <div class="section-label">What we cover</div>
+    <h2 class="section-title">Coverage built for every driver</h2>
+    <p class="section-sub">From bare-minimum liability to full bumper-to-bumper protection — we help you find the right level of coverage at the right price.</p>
+    <div class="coverage-grid">
+      <div class="coverage-card">
+        <div class="coverage-icon blue">🛡️</div>
+        <h4>Liability Coverage</h4>
+        <p>Covers bodily injury and property damage to others when you're at fault. Required in all 50 states.</p>
+      </div>
+      <div class="coverage-card">
+        <div class="coverage-icon gold">⚡</div>
+        <h4>Collision Coverage</h4>
+        <p>Pays for your vehicle repairs after a crash, regardless of who caused the accident.</p>
+      </div>
+      <div class="coverage-card">
+        <div class="coverage-icon green">🌿</div>
+        <h4>Comprehensive</h4>
+        <p>Protects against theft, fire, hail, flooding, and other non-collision incidents.</p>
+      </div>
+      <div class="coverage-card">
+        <div class="coverage-icon navy">👤</div>
+        <h4>Uninsured Motorist</h4>
+        <p>You're covered when the other driver isn't. Essential protection in any state.</p>
+      </div>
+      <div class="coverage-card">
+        <div class="coverage-icon blue">🏥</div>
+        <h4>Medical Payments</h4>
+        <p>Covers medical expenses for you and your passengers after an accident, no matter fault.</p>
+      </div>
+      <div class="coverage-card">
+        <div class="coverage-icon gold">🚗</div>
+        <h4>Roadside Assistance</h4>
+        <p>Towing, flat tire changes, fuel delivery, and lockout service — 24/7 across the US.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="section-inner">
+    <div class="section-label">Why DriveGuard</div>
+    <h2 class="section-title" style="max-width: 520px;">The smarter way to buy auto insurance</h2>
+    <p class="section-sub">We cut through the noise so you can focus on the road ahead.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-card-num">01</div>
+        <h4>Instant rate comparison</h4>
+        <p>We query 40+ A-rated carriers simultaneously and surface your best rates in under 90 seconds — no phone calls, no agents.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">02</div>
+        <h4>No-surprise pricing</h4>
+        <p>The rate you see is the rate you pay. We disclose every fee upfront and don't upsell add-ons you don't need.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">03</div>
+        <h4>Claims handled fast</h4>
+        <p>Our dedicated claims team resolves 87% of claims within 48 hours. File online, by phone, or via app — 24/7/365.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">04</div>
+        <h4>Discounts stacked for you</h4>
+        <p>Safe driver, multi-policy, good student, military, and low-mileage discounts — we apply every eligible discount automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials" style="background: var(--off-white);">
+  <div class="section-inner">
+    <div class="section-label">Customer stories</div>
+    <h2 class="section-title">Drivers who made the switch</h2>
+    <p class="section-sub">Real people, real savings. See what our customers say.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Switched from my old provider in about 4 minutes. Saving $112 a month on the exact same coverage. Wish I'd done this years ago."</p>
+        <div class="testimonial-author">
+          <div class="avatar a">JM</div>
+          <div>
+            <div class="author-name">James M.</div>
+            <div class="author-loc">Austin, TX</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Filed a claim after a hit-and-run. The process was so easy — everything was handled online and my car was at the shop within 24 hours."</p>
+        <div class="testimonial-author">
+          <div class="avatar b">SR</div>
+          <div>
+            <div class="author-name">Sofia R.</div>
+            <div class="author-loc">Miami, FL</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"As a first-time car owner I had no idea what I needed. The coverage advisor walked me through everything without trying to upsell me."</p>
+        <div class="testimonial-author">
+          <div class="avatar c">TK</div>
+          <div>
+            <div class="author-name">Tyler K.</div>
+            <div class="author-loc">Seattle, WA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <h2>Start saving on your auto insurance today</h2>
+  <p>Free quote in 2 minutes. No commitment, no credit card.</p>
+  <div class="cta-buttons">
+    <button class="btn-white" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get my free quote &rarr;</button>
+    <button class="btn-outline-white">Talk to an advisor</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <img src="logo.svg" alt="DriveGuard" style="height:32px;">
+        <span class="logo-text" style="font-size:17px;">Drive<span style="color:var(--gold)">Guard</span></span>
+      </a>
+      <p>Helping American drivers find smarter, more affordable auto insurance since 2018. Licensed in all 50 states.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Coverage</h5>
+      <a href="#">Liability</a>
+      <a href="#">Collision</a>
+      <a href="#">Comprehensive</a>
+      <a href="#">Roadside</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <a href="#">File a Claim</a>
+      <a href="#">FAQ</a>
+      <a href="#">State Requirements</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 DriveGuard Insurance Services. All rights reserved.</p>
+    <p>Licensed insurance broker. Not an insurer.</p>
+  </div>
+  <p class="footer-legal">
+    DriveGuard is an independent insurance comparison platform, not an insurance company. Coverage availability and pricing vary by state and individual circumstances. Quoted rates are estimates and subject to underwriting approval. Average savings figures are based on customers who switched between January 2024 and December 2024. DriveGuard Insurance Services LLC, License #0H12345.
+  </p>
+</footer>
+
+</body>
+</html>

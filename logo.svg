@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="DriveGuard logo">
+  <title>DriveGuard</title>
+
+  <!-- Shield background -->
+  <path d="M100 12 L168 40 L168 100 C168 140 138 172 100 188 C62 172 32 140 32 100 L32 40 Z"
+        fill="#0A1628"/>
+
+  <!-- Shield inner highlight border -->
+  <path d="M100 22 L158 46 L158 100 C158 134 132 162 100 176 C68 162 42 134 42 100 L42 46 Z"
+        fill="none" stroke="#2563EB" stroke-width="2" opacity="0.6"/>
+
+  <!-- Road / highway lines - stylized -->
+  <!-- Outer road arc -->
+  <path d="M68 130 Q100 72 132 130" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+  <!-- Center dashed line -->
+  <line x1="100" y1="78" x2="100" y2="94" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="100" x2="100" y2="116" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="122" x2="100" y2="130" stroke="white" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Car silhouette (simple, top-down) -->
+  <rect x="86" y="138" width="28" height="16" rx="4" fill="#2563EB"/>
+  <rect x="89" y="134" width="22" height="8" rx="3" fill="#3B82F6"/>
+  <!-- wheels -->
+  <rect x="83" y="139" width="6" height="5" rx="1.5" fill="#0A1628"/>
+  <rect x="111" y="139" width="6" height="5" rx="1.5" fill="#0A1628"/>
+  <rect x="83" y="148" width="6" height="5" rx="1.5" fill="#0A1628"/>
+  <rect x="111" y="148" width="6" height="5" rx="1.5" fill="#0A1628"/>
+
+  <!-- Checkmark / shield tick at top -->
+  <path d="M84 58 L95 70 L118 50" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
